@@ -3,15 +3,16 @@ local physics = require("physics")
 
 g = 9.81
 state = "paused"
+currentEdit = 0
+vectorInc = 1
 
 function love.load()
   -- Runs once when the game starts.
   font = love.graphics.newFont(20)
 
-  body = {x = 400, y = 100, radius = 10, mass = 5,
+  body = {x = 400, y = 300, radius = 10, mass = 5,
     velocityX = 0, velocityY = 0, forces = {}}
 
-  body.forces["mg"] = {0, -body.mass*g}
 end
 
 function drawBackground()
@@ -54,8 +55,10 @@ function drawText()
   love.graphics.setColor(0,0,0)
   love.graphics.setFont(font)
 
-  love.graphics.print("Controls: s to start sim, n to create vector", 10, 600-140)
-  love.graphics.print("State: "..state,10,600-115)
+  if state=="paused" then
+    love.graphics.print("Controls: s to start sim, r to reset,", 10, 600-115-25)
+    love.graphics.print("    n to create vector (shift for increment of 10)", 10, 600-115)
+  end
   love.graphics.print("Mass (kg): " .. body.mass, 10, 600-65)
   love.graphics.print("Scale: 1 pixel : " .. roundPos(9.81/g, 3) .. " m", 10, 600-90)
   love.graphics.print("Speed (px/s): (" .. roundPos(math.abs(body.velocityX),3) ..","..roundPos(math.abs(body.velocityY),3)..")", 10, 600-40)
@@ -90,4 +93,35 @@ function love.keypressed(key)
   if key == "s" then
     state = "unpaused"
   end
+  if key == "n" then
+    currentEdit = currentEdit + 1
+    body.forces[currentEdit] = {0,0}
+  end
+
+
+  if love.keyboard.isDown("lshift") then
+    vectorInc = 10
+  else
+    vectorInc = 1
+  end
+
+  if key == "left" and currentEdit>0 then
+    body.forces[currentEdit][1] = body.forces[currentEdit][1]-vectorInc
+  end
+  if key == "right" and currentEdit>0 then
+    body.forces[currentEdit][1] = body.forces[currentEdit][1]+vectorInc
+  end
+  if key == "up" and currentEdit>0 then
+    body.forces[currentEdit][2] = body.forces[currentEdit][2]+vectorInc
+  end
+  if key == "down" and currentEdit>0 then
+    body.forces[currentEdit][2] = body.forces[currentEdit][2]-vectorInc
+  end
+
+  if key == "r" then
+    state = "paused"
+    currentEdit = 0
+    body = {x = 400, y = 300, radius = 10, mass = 5, velocityX = 0, velocityY = 0, forces = {}}
+  end
+
 end
