@@ -68,10 +68,11 @@ function love.update(dt)
   -- Runs every frame. dt is the time since the last frame, in seconds.
   if state == "paused" then return end
   local acceleration = physics.calculateAcceleration(body.forces, body.mass)
-  body.velocityX = body.velocityX + acceleration[1]
+  print(acceleration[1])
+  body.velocityX = body.velocityX + acceleration[1]*dt
   body.x = body.x+body.velocityX*dt
 
-  body.velocityY = body.velocityY + acceleration[2]
+  body.velocityY = body.velocityY + acceleration[2]*dt
   body.y = body.y-body.velocityY*dt
 end
 

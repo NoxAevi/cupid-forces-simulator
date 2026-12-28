@@ -1,6 +1,6 @@
 # Forces Simulator
 
-[![Forces Simulator](https://cupid.hackclub.com/api/games/d25zh6gzeq/thumbnail.png?v=bf272ed20291)](https://cupid.hackclub.com/play/d25zh6gzeq)
+[![Forces Simulator](https://cupid.hackclub.com/api/games/d25zh6gzeq/thumbnail.png?v=e619e2f03f32)](https://cupid.hackclub.com/play/d25zh6gzeq)
 
 A simulator for forces where the user can experiment by adding different forces with different magnitudes and directions
 
