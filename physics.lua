@@ -1,15 +1,13 @@
 if physics then return end
 physics = {}
 
-function physics.calculateAcceleration (forcesX, forcesY, mass)
-    local sumX = 0
-    for _,force in ipairs(forcesX) do
-      sumX = sumX + force
-    end
+function physics.calculateAcceleration (forces, mass)
 
+    local sumX = 0
     local sumY = 0
-    for _,force in ipairs(forcesY) do
-      sumY = sumY + force
+    for _,force in pairs(forces) do
+      sumX = sumX + force[1]
+      sumY = sumY + force[2]
     end
 
     return {sumX/mass, sumY/mass}
