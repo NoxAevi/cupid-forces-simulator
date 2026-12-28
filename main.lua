@@ -6,21 +6,18 @@ state = "paused"
 
 function love.load()
   -- Runs once when the game starts.
+  font = love.graphics.newFont(20)
+
   body = {x = 400, y = 100, radius = 10, mass = 5,
     velocityX = 0, velocityY = 0, forces = {}}
 
-  body.forces["mg"] = {-4, body.mass*-g}
-  body.forces[1] = {body.mass*g, 22}
-  body.forces[2] = {-body.mass*g/1.01,23}
-  body.forces[3] = {5,-5}
+  body.forces["mg"] = {0, -body.mass*g}
 end
 
 function drawBackground()
   love.graphics.clear(0.529, 0.808, 0.922)
   love.graphics.setColor(1, 0.875, 0.133)
   love.graphics.circle("fill", 62, 62, 20)
-  love.graphics.setColor(0,1,0)
-  love.graphics.rectangle("fill", 0, 600-30, 800, 30)
 end
 
 function drawVectors()
@@ -49,8 +46,23 @@ function drawVectors()
   love.graphics.reset()
 end
 
+function roundPos(n, d)
+  return math.floor(n*math.pow(10,d)+0.5)/math.pow(10,d)
+end
+
+function drawText()
+  love.graphics.setColor(0,0,0)
+  love.graphics.setFont(font)
+
+  love.graphics.print("Controls: s to start sim, n to create vector", 10, 600-140)
+  love.graphics.print("State: "..state,10,600-115)
+  love.graphics.print("Mass (kg): " .. body.mass, 10, 600-65)
+  love.graphics.print("Scale: 1 pixel : " .. roundPos(9.81/g, 3) .. " m", 10, 600-90)
+  love.graphics.print("Speed (px/s): (" .. roundPos(math.abs(body.velocityX),3) ..","..roundPos(math.abs(body.velocityY),3)..")", 10, 600-40)
+end
+
 function love.update(dt)
-  -- Runs every frame. dt is the time since the last frame, in seconds.se
+  -- Runs every frame. dt is the time since the last frame, in seconds.
   if state == "paused" then return end
   local acceleration = physics.calculateAcceleration(body.forces, body.mass)
   body.velocityX = body.velocityX + acceleration[1]
@@ -63,6 +75,7 @@ end
 function love.draw()
   -- Runs every frame after update. Draw everything here.
   drawBackground()
+  drawText()
   if state == "paused" then
     drawVectors()
   end
