@@ -10,7 +10,7 @@ function love.load()
   -- Runs once when the game starts.
   font = love.graphics.newFont(20)
 
-  body = {x = 400, y = 300, radius = 10, mass = 5,
+  body = {x = 400, y = 300, radius = 10, mass = 1,
     velocityX = 0, velocityY = 0, forces = {}}
 
 end
@@ -68,7 +68,6 @@ function love.update(dt)
   -- Runs every frame. dt is the time since the last frame, in seconds.
   if state == "paused" then return end
   local acceleration = physics.calculateAcceleration(body.forces, body.mass)
-  print(acceleration[1])
   body.velocityX = body.velocityX + acceleration[1]*dt
   body.x = body.x+body.velocityX*dt
 
