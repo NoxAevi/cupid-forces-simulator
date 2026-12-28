@@ -9,7 +9,10 @@ function love.load()
   body = {x = 400, y = 100, radius = 10, mass = 5,
     velocityX = 0, velocityY = 0, forces = {}}
 
-  body.forces["mg"] = {body.mass*-g, body.mass*-g}
+  body.forces["mg"] = {-4, body.mass*-g}
+  body.forces[1] = {body.mass*g, 22}
+  body.forces[2] = {-body.mass*g/1.01,23}
+  body.forces[3] = {5,-5}
 end
 
 function drawBackground()
@@ -25,33 +28,31 @@ function drawVectors()
   local pixelPerNewton = 3.3
 
   love.graphics.setColor(0.75,0.5,0.5)
+  love.graphics.translate( body.x, body.y)
+
   for _, force in pairs(body.forces) do
     local mag = math.sqrt(math.pow(force[1],2) + math.pow(force[2], 2))
     local rectWidth = pixelPerNewton * mag-5
     local angle = math.atan(force[2]/force[1])
 
-    love.graphics.translate( body.x, body.y)
-
-
-
-    love.graphics.rotate( -angle )
     if force[1]<0 then
-      love.graphics.rotate ( math.pi )
+      angle = angle + math.pi
     end
-
+    love.graphics.rotate( -angle )
 
     love.graphics.rectangle("fill", 0, 0-rectHeight/2, rectWidth, rectHeight)
     love.graphics.polygon("fill", rectWidth,10, rectWidth,-10, rectWidth+10,0)
-    love.graphics.reset()
+
+    love.graphics.rotate( angle )
   end
 
+  love.graphics.reset()
 end
 
 function love.update(dt)
   -- Runs every frame. dt is the time since the last frame, in seconds.se
   if state == "paused" then return end
   local acceleration = physics.calculateAcceleration(body.forces, body.mass)
-  print(acceleration[1])
   body.velocityX = body.velocityX + acceleration[1]
   body.x = body.x+body.velocityX*dt
 
