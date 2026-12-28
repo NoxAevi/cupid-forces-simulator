@@ -57,10 +57,10 @@ function drawText()
 
   if state=="paused" then
     love.graphics.print("Controls: s to start sim, r to reset,", 10, 600-115-25)
-    love.graphics.print("    n to create vector (shift for increment of 10)", 10, 600-115)
+    love.graphics.print("    n to create vector (arrow keys to ctr, shift for increment of 10 N)", 10, 600-115)
   end
   love.graphics.print("Mass (kg): " .. body.mass, 10, 600-65)
-  love.graphics.print("Scale: 1 pixel : " .. roundPos(9.81/g, 3) .. " m", 10, 600-90)
+  love.graphics.print("Scale: 20 pxs : 1 m", 10, 600-90)
   love.graphics.print("Speed (px/s): (" .. roundPos(math.abs(body.velocityX),3) ..","..roundPos(math.abs(body.velocityY),3)..")", 10, 600-40)
 end
 
@@ -68,10 +68,10 @@ function love.update(dt)
   -- Runs every frame. dt is the time since the last frame, in seconds.
   if state == "paused" then return end
   local acceleration = physics.calculateAcceleration(body.forces, body.mass)
-  body.velocityX = body.velocityX + acceleration[1]*dt
+  body.velocityX = body.velocityX + acceleration[1]*dt*20
   body.x = body.x+body.velocityX*dt
 
-  body.velocityY = body.velocityY + acceleration[2]*dt
+  body.velocityY = body.velocityY + acceleration[2]*dt*20
   body.y = body.y-body.velocityY*dt
 end
 
@@ -121,7 +121,7 @@ function love.keypressed(key)
   if key == "r" then
     state = "paused"
     currentEdit = 0
-    body = {x = 400, y = 300, radius = 10, mass = 5, velocityX = 0, velocityY = 0, forces = {}}
+    body = {x = 400, y = 300, radius = 10, mass = 1, velocityX = 0, velocityY = 0, forces = {}}
   end
 
 end
